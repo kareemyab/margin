@@ -1,0 +1,36 @@
+{
+  "name": "margin",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 --port 3210",
+    "build": "next build --webpack",
+    "start": "next start --hostname 127.0.0.1 --port 3210",
+    "test": "vitest run",
+    "check": "tsc --noEmit",
+    "worker": "node --experimental-strip-types scripts/worker.ts",
+    "import": "node --experimental-strip-types scripts/import.ts",
+    "backup": "node --experimental-strip-types scripts/backup.ts"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zod": "4.6.7",
+    "@mozilla/readability": "0.6.0",
+    "linkedom": "0.18.13"
+  },
+  "devDependencies": {
+    "typescript": "6.0.2",
+    "@types/node": "24.10.0",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "vitest": "4.1.12",
+    "@playwright/test": "1.64.0",
+    "tailwindcss": "4.3.3",
+    "@tailwindcss/postcss": "4.3.3"
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "format": "margin-import",
+  "version": 1,
+  "posts": [
+    {
+      "id": "demo-1",
+      "title": "A system becomes understandable when its boundaries are explicit.",
+      "text": "The useful question is not how many components a system has. It is what each component promises, what it is allowed to know, and how a failure crosses the boundary.\n\nStart with one request. Follow the bytes from the caller to durable storage. Name every decision and every state change. Once the sequence is concrete, the architecture has something real to explain.",
+      "author": {
+        "id": "mira",
+        "name": "Mira Chen",
+        "handle": "mira_example"
+      },
+      "publishedAt": "2026-10-01T10:00:00Z",
+      "capture": "full",
+      "threadComplete": true
+    },
+    {
+      "id": "demo-2",
+      "title": "A reading queue is a decision, not a second inbox.",
+      "text": "Saving something expresses an intention. Studying it requires time, attention, and a question.\n\nChoose three pieces for this week. Write down what you want to understand before opening the first one. Leave room for a piece to change your mind.",
+      "author": {
+        "id": "leon",
+        "name": "Leon Park",
+        "handle": "leon_example"
+      },
+      "publishedAt": "2026-10-02T10:00:00Z",
+      "capture": "full",
+      "threadComplete": false
+    },
+    {
+      "id": "demo-3",
+      "title": "Why feedback belongs inside the model of a system",
+      "text": "An observation has value only when it can alter a future action.\n\nA useful feedback loop has an observable state, a comparison against an intended state, and an action that changes the next observation. If any of these is missing, a dashboard may report activity while the system remains unable to improve.",
+      "author": {
+        "id": "mira",
+        "name": "Mira Chen",
+        "handle": "mira_example"
+      },
+      "publishedAt": "2026-10-03T10:00:00Z",
+      "capture": "full",
+      "threadComplete": false
+    },
+    {
+      "id": "demo-4",
+      "title": "What a robot has to learn beyond the training room",
+      "text": "An action that succeeds in one room may fail when the light changes, an object moves, or a sensor becomes unreliable. Generalization requires us to describe what changed rather than merely report that the task failed.\n\nSeparate perception, planning, and control. Then identify which assumption no longer holds in the unfamiliar environment.",
+      "author": {
+        "id": "leon",
+        "name": "Leon Park",
+        "handle": "leon_example"
+      },
+      "publishedAt": "2026-10-04T10:00:00Z",
+      "capture": "full",
+      "threadComplete": false
+    },
+    {
+      "id": "demo-5",
+      "title": "The memory of an idea is often the memory of a question.",
+      "text": "A good note does not need to reproduce the entire article. Preserve the passage, explain why it mattered, and record the question you still cannot answer.\n\nReturning to that question gives the next reading a purpose.",
+      "author": {
+        "id": "mira",
+        "name": "Mira Chen",
+        "handle": "mira_example"
+      },
+      "publishedAt": "2026-10-05T10:00:00Z",
+      "capture": "full",
+      "threadComplete": false
+    },
+    {
+      "id": "demo-6",
+      "title": "Confidential execution protects a particular boundary.",
+      "text": "Encryption in transit protects bytes while they move between named endpoints. Hardware isolation protects particular workloads while they execute. A retention commitment describes what a provider promises to keep.\n\nThese properties answer different questions. Evidence for one does not automatically establish the others.",
+      "author": {
+        "id": "leon",
+        "name": "Leon Park",
+        "handle": "leon_example"
+      },
+      "publishedAt": "2026-10-06T10:00:00Z",
+      "capture": "full",
+      "threadComplete": false
+    },
+    {
+      "id": "demo-7",
+      "title": "Good interfaces make failure states visible.",
+      "text": "A user should be able to distinguish content that is saved, content that is still being retrieved, and content that could not be recovered.\n\nA quiet interface can be precise. Showing the missing part is often more useful than adding another reassuring badge.",
+      "author": {
+        "id": "mira",
+        "name": "Mira Chen",
+        "handle": "mira_example"
+      },
+      "publishedAt": "2026-10-07T10:00:00Z",
+      "capture": "full",
+      "threadComplete": false
+    },
+    {
+      "id": "demo-8",
+      "title": "Learning happens when a prediction meets reality.",
+      "text": "Before reading an explanation, make a prediction. What would you expect the mechanism to do under a different input?\n\nAfter reading, compare the prediction to the mechanism. The mismatch is where the next question begins.",
+      "author": {
+        "id": "leon",
+        "name": "Leon Park",
+        "handle": "leon_example"
+      },
+      "publishedAt": "2026-10-08T10:00:00Z",
+      "capture": "full",
+      "threadComplete": false
+    },
+    {
+      "id": "demo-9",
+      "title": "Small modules can hold large responsibilities.",
+      "text": "The size of a public interface says little about the amount of work behind it. A narrow contract can conceal a complex implementation while making the caller easier to understand.\n\nThe contract must still name the failure modes the caller is responsible for.",
+      "author": {
+        "id": "mira",
+        "name": "Mira Chen",
+        "handle": "mira_example"
+      },
+      "publishedAt": "2026-10-09T10:00:00Z",
+      "capture": "full",
+      "threadComplete": false
+    },
+    {
+      "id": "demo-10",
+      "title": "Recovery is part of the normal lifecycle.",
+      "text": "Processes stop. Networks disappear. Storage fills. Requests arrive twice.\n\nDesign the persistent state so the next process can tell what happened, what remains unfinished, and which side effects can be repeated safely.",
+      "author": {
+        "id": "leon",
+        "name": "Leon Park",
+        "handle": "leon_example"
+      },
+      "publishedAt": "2026-10-01T10:00:00Z",
+      "capture": "full",
+      "threadComplete": false
+    },
+    {
+      "id": "demo-11",
+      "title": "Make room for an idea to surprise you.",
+      "text": "The first reading gives you the vocabulary. The second lets you see the causal links. The third often exposes a premise you accepted too quickly.\n\nKeep a passage because it changes the question, not because it sounds impressive.",
+      "author": {
+        "id": "mira",
+        "name": "Mira Chen",
+        "handle": "mira_example"
+      },
+      "publishedAt": "2026-10-02T10:00:00Z",
+      "capture": "full",
+      "threadComplete": false
+    },
+    {
+      "id": "demo-thread-2",
+      "text": "The next step is to ask what survives a retry. A request identifier, a transaction boundary, and an explicit result let the caller distinguish a repeated operation from a new one.\n\nWithout that distinction, a harmless-looking retry can duplicate a consequential side effect.",
+      "author": {
+        "id": "mira",
+        "name": "Mira Chen",
+        "handle": "mira_example"
+      },
+      "replyTo": "demo-1",
+      "threadComplete": true,
+      "publishedAt": "2026-10-01T10:01:00Z"
+    },
+    {
+      "id": "demo-thread-3",
+      "text": "Finally, follow the failure backward. What does the caller observe when storage succeeds but the response disappears?\n\nThe mechanism must allow a repeated request to discover the original result. This is why durable state, rather than an in-memory flag, belongs at the center of the design.",
+      "author": {
+        "id": "mira",
+        "name": "Mira Chen",
+        "handle": "mira_example"
+      },
+      "replyTo": "demo-thread-2",
+      "threadComplete": true,
+      "publishedAt": "2026-10-01T10:02:00Z"
+    },
+    {
+      "id": "demo-partial",
+      "text": "A source can preserve the middle of a thread while losing the beginning. This record deliberately demonstrates missing context.",
+      "author": {
+        "id": "mira",
+        "name": "Mira Chen",
+        "handle": "mira_example"
+      },
+      "replyTo": "demo-missing-root",
+      "capture": "partial"
+    },
+    {
+      "id": "demo-missing",
+      "capture": "missing",
+      "text": ""
+    }
+  ],
+  "bookmarkIds": [
+    "demo-1",
+    "demo-2",
+    "demo-3",
+    "demo-4",
+    "demo-5",
+    "demo-6",
+    "demo-7",
+    "demo-8",
+    "demo-9",
+    "demo-10",
+    "demo-11",
+    "demo-partial",
+    "demo-missing"
+  ]
+}

@@ -1,0 +1,2 @@
+import { defineConfig } from '@playwright/test';
+export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',fullyParallel:false,workers:1,use:{baseURL:'http://127.0.0.1:3211',headless:true,channel:process.env.MARGIN_BROWSER_CHANNEL,launchOptions:process.env.MARGIN_BROWSER_EXECUTABLE?{executablePath:process.env.MARGIN_BROWSER_EXECUTABLE}:undefined},webServer:{command:`"${process.execPath}" scripts/test-server.mjs`,url:'http://127.0.0.1:3211',reuseExistingServer:false,timeout:120000}});

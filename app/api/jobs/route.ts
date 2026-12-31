@@ -1,0 +1,8 @@
+import { withStore,json } from '@/src/http';
+import { boundedBody } from '@/src/security';
+import { urlSchema } from '@/src/domain';
+import { xPostId } from '@/src/x-video';
+import { z } from 'zod';
+export const dynamic='force-dynamic';
+export async function GET(request:Request){return withStore(request,false,store=>{const rows=store.jobs();const total=Number(store.db.prepare('SELECT count(*) AS n FROM jobs').get()!.n);const hasControl=!!store.db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='job_control'").get();const cooldown=hasControl?Number(store.db.prepare("SELECT value FROM job_control WHERE key='x-next-request'").get()?.value||0):0;return new Response(JSON.stringify(rows),{headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Margin-Total-Jobs':String(total),'X-Margin-Cooldown-Until':String(cooldown)}});});}
+export async function POST(request:Request){return withStore(request,true,async store=>{const body=z.union([z.object({kind:z.enum(['media','article']),urls:z.array(urlSchema).min(1).max(100)}),z.object({kind:z.literal('media'),allVideos:z.literal(true)})]).parse(JSON.parse((await boundedBody(request,1024*1024)).toString()));const urls='allVideos' in body?[...new Set(store.allPosts().flatMap(p=>[...(p.url&&xPostId(p.url)?[p.url]:[]),...p.media.filter(m=>m.type==='video'&&(m.url||m.sourceUrl)&&!store.resolveMedia(m).hash).map(m=>m.url||m.sourceUrl!)]))]:body.urls;for(const url of urls)store.enqueue(body.kind,url);return json({queued:urls.filter(url=>store.db.prepare("SELECT id FROM jobs WHERE kind=? AND url=? AND status IN ('pending','running')").get(body.kind,url)).length});});}

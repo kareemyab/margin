@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Margin Bridge</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 296px;
+      background: #FFFFFF;
+      color: #18181B;
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: #F7F7F7;
+      border-bottom: 1px solid #EBEBED;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+    }
+    .mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      background: #18181B;
+      color: #FFFFFF;
+      font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+      font-size: 10px;
+    }
+    .pill {
+      font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #FDF0EA;
+      color: #D95F2B;
+      font-weight: 600;
+    }
+    main { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .hint { color: #71717A; font-size: 12px; margin: 0; }
+    .actions { display: flex; flex-direction: column; gap: 7px; }
+    button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid transparent;
+    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .primary { background: #18181B; color: #FFFFFF; }
+    .primary:hover:not(:disabled) { background: #D95F2B; }
+    .secondary { background: #F4F4F5; border-color: #EBEBED; color: #27272A; }
+    .secondary:hover:not(:disabled) { background: #EFEFEF; }
+    .status {
+      font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+      font-size: 11px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: #F4F4F5;
+      color: #27272A;
+      display: none;
+    }
+    .status.ok { display: block; background: #ECFDF3; color: #15803D; }
+    .status.err { display: block; background: #FEF2F2; color: #DC2626; }
+    details {
+      border-top: 1px solid #EBEBED;
+      padding-top: 10px;
+    }
+    summary {
+      cursor: pointer;
+      font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+      font-size: 11px;
+      color: #71717A;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .field { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 11px; color: #71717A; }
+    .field input {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #DCDCE0;
+      border-radius: 5px;
+      font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+      font-size: 11px;
+    }
+    .save-row { margin-top: 8px; display: flex; justify-content: flex-end; }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="brand"><span class="mark">m.</span>MARGIN BRIDGE</span>
+    <span class="pill" id="count">0</span>
+  </header>
+  <main>
+    <p class="hint" id="hint">Inspecting open tab…</p>
+    <div class="actions">
+      <button class="primary" id="sendBtn" disabled>Send to Margin</button>
+      <button class="secondary" id="downloadBtn" disabled>Download JSON</button>
+    </div>
+    <div class="status" id="status" role="status"></div>
+    <details id="pairDetails">
+      <summary>Pairing &amp; local server</summary>
+      <div class="field">
+        <label for="tokenInput">Pairing token (from Margin → Import)</label>
+        <input id="tokenInput" type="password" placeholder="64-character hex token" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="urlInput">Local Margin URL</label>
+        <input id="urlInput" type="url" value="http://127.0.0.1:3210" />
+      </div>
+      <div class="save-row">
+        <button class="secondary" id="savePairBtn" type="button">Save pairing</button>
+      </div>
+    </details>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

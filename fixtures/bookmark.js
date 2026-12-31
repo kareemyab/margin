@@ -1,0 +1,1 @@
+window.YTD.bookmark.part0 = [{"bookmark":{"tweetId":"19000000000000000001"}},{"bookmark":{"tweetId":"19000000000000000002"}}];

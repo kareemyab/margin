@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Margin Bridge",
+  "version": "0.1.0",
+  "description": "Send open X bookmarks to your local Margin library without passwords, cookies, or API keys.",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": [
+    "http://127.0.0.1:3210/*",
+    "http://localhost:3210/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/i/bookmarks*",
+        "https://x.com/*/status/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Send to Margin",
+    "default_popup": "popup.html"
+  }
+}
